@@ -1,18 +1,18 @@
 ## Getting started
 
 `fzfaws` is super simple to get started once installed. If you haven't installed yet, checkout [README](https://github.com/kazhala/fzf.aws#install)
-for installation instructions. After installation, you'll need check 2 things and you are ready to rock!
+for installation instructions. After installation, you'll need to check 2 things and you are ready to rock!
 
 ### Configure IAM credentials
 
-If you haven't configure your IAM credentials through `aws-cli`, make sure to get the access key and secret access key
+If you haven't configured your IAM credentials through `aws-cli`, make sure to get the access key and secret access key
 with proper permissions from aws console and configure them under your preference.
 
 ```sh
 aws configure
 ```
 
-If you don't have `aws-cli` on machine, you'll need configure this manually. Change the following placeholder and run the command.
+If you don't have `aws-cli` on the machine, you'll need to configure this manually. Change the following placeholder and run the command.
 Or alternatively set aws ENV variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_DEFAULT_REGION`.
 
 ```sh
@@ -76,7 +76,7 @@ fzfaws cloudformation ls --help
 
 ### Using different profile or region
 
-Sometime for specific service, you may want to use a different profile or region due to permissions or service
+Sometimes for specific service, you may want to use a different profile or region due to permissions or service
 locations, `fzfaws` support any level of configuration of region, profile settings, consult the sample
 [configuration file](https://github.com/kazhala/fzf.aws/blob/master/fzfaws/fzfaws.yml) for more details.
 You can also override the configuration file by passing in options.
@@ -105,7 +105,7 @@ and it does respect `$XDG_CONFIG_HOME`.
 fzfaws --copy-config
 ```
 
-The configuration file contains all the comments and instructions to get you started, if you have any concerns or questions feel
+The [configuration file](https://github.com/kazhala/fzf.aws/blob/master/fzfaws/fzfaws.yml) contains all the comments and instructions to get you started, if you have any concerns or questions feel
 free to fire up issues.
 
 ## Docker image
@@ -128,7 +128,7 @@ docker container run -it --rm --name fzfaws \
 ```
 
 The docker image doesn't come with `aws-cli` hence you cannot run commands like `fzfaws s3 upload --sync` which utilise `aws-cli` under the hood.
-And because it's a container, it doesn't have any of the file in you system, if you want to upload a file or maybe creating a cloudformation stack,
+And because it's a container, it doesn't have any of the files in your system, if you want to upload a file or maybe creating a cloudformation stack,
 you need to bind mount the directory to the container `/root` directory. Same applies to ssh pem keys, if you want to use `fzfaws ec2 ssh` you'll need
 to bind mount the key directory to `/root/.ssh` for `fzfaws` to discover it.
 
