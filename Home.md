@@ -108,6 +108,8 @@ fzfaws --copy-config
 The [configuration file](https://github.com/kazhala/fzf.aws/blob/master/fzfaws/fzfaws.yml) contains all the comments and instructions to get you started, if you have any concerns or questions feel
 free to fire up issues.
 
+**The settings priority from lowerest to highest: ENV variable -> Gloabal settings in `fzfaws.yml` -> Service settings in `fzfaws.yml` -> Command line options**
+
 ## Docker image
 
 There is also a docker image for `fzfaws` with some limitations. Reference the image [here](https://github.com/kazhala/fzf.aws/blob/master/Dockerfile).
