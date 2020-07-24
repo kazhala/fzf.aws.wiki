@@ -142,3 +142,59 @@ docker container run -it --rm --name fzfaws \
   kazhala/fzfaws:latest \
   s3 upload
 ```
+
+## Extending functionalities
+
+`fzfaws` has a limited sets of functionalities. There are some functionalities I intentionally left out
+due to not having a good experience integrating with the general `fzfaws` flow (linear flow) and some
+functionalities I may not even be aware of. Feel free to fire up feature request, I'm open to discussion.
+
+To overcome this, `fzfaws` has `ls` command for all services it supports. The `ls` command doesn't provide
+any actual functionalities, rather it just print information based on the flags and user selection through
+`fzf`. You could integrate the `ls` command into your own script and leveraging `aws-cli` to achieve the
+missing functionalities.
+
+```sh
+# print the selected instance id
+fzfaws ec2 ls --instanceid
+```
+
+The `ls` command is still considered a WIP as it also only contains a limited sets of flags, ideally I would
+like to add more flags to support more information fetching.
+
+### Full Example
+
+Although `fzfaws` provides option to enable "termination protection" during cloudformation stack creation,
+it doesn't have the functionality to update this setting once created. Below is a bash example to cover
+this functionality.
+
+```sh
+#!/usr/bin/env bash
+
+# exit on failure
+set -e
+
+# select and store the name of the stack
+selected_stack=$(python3 -m fzfaws cloudformation ls --name)
+update_action="--no-enable-termination-protection"
+
+# stop the script if no selection was made
+[[ -z "${selected_stack}" ]] && exit 1
+
+case "$1" in
+  enable)
+    update_action="--enable-termination-protection"
+    ;;
+  disable)
+    update_action="--no-enable-termination-protection"
+    ;;
+esac
+
+aws cloudformation update-termination-protection "${update_action}" --stack-name "${selected_stack}"
+aws cloudformation describe-stacks --stack-name "${selected_stack}"
+```
+
+![demo](https://github.com/kazhala/gif/blob/master/fzfaws-wiki-custom.gif)
+
+Obviously there's a lot more functionality that could be achieved, checkout individual service's
+help manual to consult the `ls` options, `fzfaws [service] ls --help`.
