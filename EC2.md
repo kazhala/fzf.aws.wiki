@@ -146,7 +146,7 @@ services:
 
 ## Stopping instances
 
-Support multi selections, use TAB by default.
+Support multi selections, use TAB by default. Support `--wait` as well.
 
 ```sh
 fzfaws ec2 stop
@@ -161,7 +161,7 @@ fzfaws ec2 stop --hibernate
 
 ## Terminating instances
 
-Support multi selections, use TAB by default.
+Support multi selections, use TAB by default. Support `--wait` as well.
 
 ```sh
 fzfaws ec2 terminate
@@ -169,7 +169,7 @@ fzfaws ec2 terminate
 
 ## Reboot instance
 
-Support multi selections, use TAB by default.
+Support multi selections, use TAB by default. Does not support `--wait` flag.
 
 ```sh
 fzfaws ec2 reboot
