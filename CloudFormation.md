@@ -258,7 +258,7 @@ The ls command will just print out information without doing any actions. Consul
 fzfaws cloudformation ls --help
 ```
 
-## Wating for stack operation to complete
+## Waiting for stack operation to complete
 
 Apply `--wait` flag to wait for stack operation to complete before exiting `fzfaws`.
 
