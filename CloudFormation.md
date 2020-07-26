@@ -59,11 +59,13 @@ fzfaws cloudformation create --local
 ```
 
 To list files from home directory, you could use the `--root` flag. **Note: it is extremely slow and resource intensive
-if you don't have [fd](https://github.com/sharkdp/fd) installed to search from home directory, install fd before using this flag.**
+if you don't have [fd](https://github.com/sharkdp/fd) installed to search from home directory, install `fd` before using this flag.**
 
 ```sh
 fzfaws cloudformation create --local --root
 ```
+
+![demo](https://github.com/kazhala/gif/blob/master/fzfaws-wiki-cloudformation-create.gif)
 
 ## Updating existing stack
 
@@ -107,6 +109,8 @@ A full example to do a replacing update using a template in local machine as wel
 ```sh
 fzfaws cloudformation update --replace --local --root --extra --wait
 ```
+
+![demo](https://github.com/kazhala/gif/blob/master/fzfaws-wiki-cloudformation-update.gif)
 
 ## Deleting a stack
 
