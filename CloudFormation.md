@@ -1,5 +1,5 @@
-All CloudFormation related action support alternate profile and region. Configrue them through the `fzfaws.yml` config file
-or you could pass in command line options. The command line option take higher precedence and will override the config file settings.
+All CloudFormation related action support alternate profile and region. Configure them through the `fzfaws.yml` config file
+or you could pass in command line options. The command line option takes higher precedence and will override the config file settings.
 For more information about priority, checkout [here](https://github.com/kazhala/fzf.aws/wiki#customization).
 
 ```sh
@@ -145,7 +145,7 @@ fzfaws cloudformation changeset
 ```
 
 Configure extra settings when creating a changeset, including: Tags, IAM roles, Notifications, RollbackConfiguration.
-They resembles the settings you can configure in AWS console. Use TAB to multi select.
+They resemble the settings you can configure in AWS console. Use TAB to multi select.
 
 ```sh
 fzfaws cloudformation changeset --extra
@@ -277,4 +277,15 @@ services:
       delete: --wait
       changeset: --wait
       drift: --wait
+```
+
+## Skipping some prompts
+
+Checkout the explanation in [S3 wiki](https://github.com/kazhala/fzf.aws/wiki/S3#skipping-some-prompts) which
+explains the syntax of how to use the `--bucket` flag.
+
+The difference is CloudFormation operations uses `--bucket` instead of `--bucketpath` option in S3 operations.
+
+```sh
+fzfaws cloudformation create --bucket bucket1/folder1/template.json --wait --extra
 ```
