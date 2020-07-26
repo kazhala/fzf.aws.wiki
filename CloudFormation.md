@@ -35,7 +35,7 @@ Without any arguments:
 fzfaws cloudformation create
 ```
 
-Optionally you could choose a specific version of the template if bucket has versioning enabled.
+Choose a specific version of the template if bucket has versioning enabled.
 
 ```sh
 fzfaws cloudformation create --version
@@ -86,7 +86,7 @@ They resembles the settings you can configure in AWS console. Use TAB to multi s
 fzfaws cloudformation update --extra
 ```
 
-You could wait for stack creation to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
+You could wait for stack update to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
 
 ### Replacing update
 
@@ -121,13 +121,13 @@ Without any arguments:
 fzfaws cloudformation delete
 ```
 
-Optionally you could use a specific IAM role that has the permission to delete the current stack. Useful if you have associate a role with the stack.
+Use a specific IAM role that has the permission to delete the current stack. Useful if you have associate a role with the stack.
 
 ```sh
 fzfaws cloudformation delete --iam
 ```
 
-You could wait for stack creation to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
+You could wait for stack deletion to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
 
 ## Operations around changeset
 
@@ -151,7 +151,7 @@ They resemble the settings you can configure in AWS console. Use TAB to multi se
 fzfaws cloudformation changeset --extra
 ```
 
-You could wait for stack creation to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
+You could wait for stack changeset creation to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
 
 ### Handling changeset
 
@@ -214,7 +214,7 @@ View the current drift status.
 fzfaws cloudformation drift --info
 ```
 
-You could wait for stack creation to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
+You could wait for drift detection to complete, checkout [#wating-for-stack-operation-to-complete](#wating-for-stack-operation-to-complete).
 
 ## Validating template
 
@@ -266,7 +266,7 @@ Apply `--wait` flag to wait for stack operation to complete before exiting `fzfa
 fzfaws cloudformation create --wait
 ```
 
-It is recommanded to add `--wait` as a default argument for cloudformation operations.
+It is recommended to add `--wait` as a default argument for CloudFormation operations.
 
 ```yaml
 services:
